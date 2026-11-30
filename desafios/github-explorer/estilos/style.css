@@ -235,14 +235,18 @@ code, pre {
 
 /* Seção Topicos */
 
-.secao-topicos {
+.secao-topicos,
+.secao-trending,
+.secao-collections {
     background-color: var(--border);
     padding: 50px;
     margin: 10px 0px;
     text-align: center;
 }
 
-.secao-topicos h2 {
+.secao-topicos h2,
+.secao-trending h2,
+.secao-collections h2 {
     font-size: 1.7em;
     color: var(--text-primary);
     margin-bottom: 3px;
@@ -250,7 +254,8 @@ code, pre {
 
 /* Topicos populares */
 
-.todos-topicos {
+.todos-topicos,
+.collections {
     margin: 30px 20px 20px 20px;
     border: 1px solid var(--text-secondary);
     border-radius: 5px;
@@ -265,18 +270,21 @@ code, pre {
 }
 
 .todos-topicos .fa-react,
-.todos-topicos .fa-python {
+.todos-topicos .fa-python,
+.collections svg {
     margin-bottom: 20px;
     font-size: 3em;
 }
 
-.todos-topicos h3 {
+.todos-topicos h3,
+.collections h3  {
     color: var(--text-primary);
     font-size: 1.2em;
     margin-bottom: 5px;
 }
 
-.todos-topicos p {
+.todos-topicos p,
+.collections p {
     font-size: 0.85em;
     line-height: 1.5em;
 }
@@ -316,4 +324,9 @@ code, pre {
 .info-topico p {
     line-height: 1.5em;
     font-size: 0.9em;
+}
+
+.collections {
+    border-color: var(--bg-secondary);
+    box-shadow: 2px 2px 5px var(--bg-secondary);
 }
