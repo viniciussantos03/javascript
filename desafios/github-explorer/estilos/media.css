@@ -1,9 +1,104 @@
 /* a partir de 768px */
 
 @media (min-width: 768px) and (max-width: 1010px) {
-    
+
+    /* icones tablet e pc */
+
+    .pesquise {
+        display: none;
+    }
+
+    #pesquisar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background-color: var(--bg-primary);
+        border: 1px solid var(--border);
+        padding: 10px;
+        color: var(--text-primary);
+    }
+
+    .icon-dropdown {
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--border);
+        border-radius: 5px;
+    }
+
+    .icon-dropdown .fa-robot,
+    .icon-dropdown .fa-chevron-down,
+    .icon-dropdown .fa-plus,
+    .icon-dropdown .fa-terminal,
+    .icon-dropdown .fa-magnifying-glass {
+        border-radius: none;
+        border: none;
+    }
+
+    .separando-elementos {
+        border-left: 1px solid var(--border);
+        padding-left: 10px;
+        border-radius: none;
+    }
+
+    .icon-dropdown button {
+        background: transparent;
+        color: var(--text-primary);
+        border: none;
+        cursor: pointer;
+    }
+
+    .icon-dropdown .fa-chevron-down,
+    .icon-dropdown .fa-terminal {
+        border-left: 1px solid var(--border);
+        border-radius: 0px;
+        font-size: 0.7em;
+    }
+
+    .icones-tablet-pc {
+        position: absolute;
+        display: flex;
+        gap: 10px;
+        right: 50px;
+        cursor: pointer;
+    }
+
+    .icones-tablet-pc svg {
+        font-size: 0.8em;
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        padding: 8px;
+    }
+
+    /* reconfigurando para tablet */
+
+    .mobile-tablet {
+        border-left: none;
+    }
+
+    .mobile-tablet .borda {
+        border: none;
+    }
+
     .menu-hamburguinho {
         order: -1;
+        font-size: 1.3em;
+        padding-left: 10px;
+    }
+
+    .menu-hamburguinho button {
+        border-left: none;
+        border: 1px solid var(--border);
+        padding: 0px 5px;
+        border-radius: 5px;
+    }
+
+    .menu-hamburguinho button:hover {
+        background-color: var(--border);
+    }
+
+    .mobile-tablet .user {
+        border: none;
     }
 
 }
