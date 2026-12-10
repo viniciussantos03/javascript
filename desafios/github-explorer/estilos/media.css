@@ -1,0 +1,9 @@
+/* a partir de 768px */
+
+@media (min-width: 768px) and (max-width: 1010px) {
+    
+    .menu-hamburguinho {
+        order: -1;
+    }
+
+}
