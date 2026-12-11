@@ -47,7 +47,7 @@ code, pre {
 .overlay {
     background-color: var(--bg-primary);
     position: fixed;
-    z-index: 1;
+    z-index: 100;
     inset: 0;
     top: 47px;
     right: 0;
@@ -127,7 +127,7 @@ code, pre {
 
 .div-menu {
     position: fixed;
-    z-index: 2;
+    z-index: 900000;
     top: 3em;
     width: 100%;
 }
@@ -149,7 +149,7 @@ code, pre {
 
 #botao-pesquisar {
     position: fixed;
-    z-index: 5;
+    z-index: 1000000;
     top: 92%;
     width: 100%;
     border: none;
@@ -346,11 +346,7 @@ footer {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    margin-bottom: 30px;
+    margin: 50px 0px;
 }
 
 .mais-infromacoes {

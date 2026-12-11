@@ -1,6 +1,6 @@
 /* a partir de 768px */
 
-@media (min-width: 768px) and (max-width: 1010px) {
+@media (min-width: 768px) {
 
     /* icones tablet e pc */
 
@@ -101,4 +101,42 @@
         border: none;
     }
 
+    /* Navegação main */
+
+    .navegacao-main {
+        display: flex;
+        width: 100vw;
+        margin-left: calc(49% - 50vw);
+        justify-content: center;
+    }
+
+    .navegacao-main .fica-acima {
+        margin-right: 20px;
+    }
+
+    .navegacao-main .fica-acima:hover {
+        text-decoration: underline;
+        text-decoration-color: var(--border);
+        text-underline-offset: 10px;
+        text-decoration-thickness: 2px;
+    }
+
+    .secao-topicos,
+    .secao-trending,
+    .secao-collections {
+        width: 100vw;
+        margin-left: calc(49% - 50vw);
+    }
+
+    /* Todos topicos */
+
+    .topicos-populares,
+    .explore-collections {
+        display: flex;
+    }
+
+    .todos-topicos,
+    .collections {
+        flex: 1;
+    }
 }
