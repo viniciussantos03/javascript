@@ -59,3 +59,65 @@ body.addEventListener('keyup', (e) => {
         fecharMenu()
     }
 })
+
+// Mudando os conteúdos da página
+
+const navegacaoBotoes = document.querySelectorAll('.navegacao-main a')
+
+const mainExplore = document.querySelector('#main-explore')
+const topicos = document.querySelector('#topicos')
+const trending = document.querySelector('#trending')
+const secaoTrending = document.querySelector('.secao-trending')
+const collections = document.querySelector('#collections')
+const secaoCollections = document.querySelector('.secao-collections')
+
+// Alterando as páginas
+        
+function mudarPagina(index) {
+
+    mainExplore.classList.add('hide')
+    topicos.classList.add('hide')
+    trending.classList.add('hide')
+    secaoTrending.classList.add('hide')
+    collections.classList.add('hide')
+    secaoCollections.classList.add('hide')
+
+    switch(index) {
+
+        case 0:
+            mainExplore.classList.remove('hide')
+        break;
+        case 1:
+            topicos.classList.remove('hide')
+        break;
+        case 2:
+            trending.classList.remove('hide')
+            secaoTrending.classList.remove('hide')
+        break;
+        case 3: 
+            collections.classList.remove('hide')
+            secaoCollections.classList.remove('hide')
+        break;
+
+    }
+}
+
+
+navegacaoBotoes.forEach((botao, index) => {
+    botao.addEventListener('click', () => {
+
+        mudarPagina(index)
+
+        // Guardar página
+
+        sessionStorage.setItem('paginaAtual', index)
+
+    })
+})
+
+const paginaSalva = sessionStorage.getItem('paginaAtual')
+mudarPagina(Number(paginaSalva))
+
+// Preenchendo conteúdos das páginas com api
+
+const apiGithub = 'https://api.github.com'
