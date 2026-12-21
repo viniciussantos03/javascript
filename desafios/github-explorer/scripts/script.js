@@ -121,3 +121,46 @@ mudarPagina(Number(paginaSalva))
 // Preenchendo conteúdos das páginas com api
 
 const apiGithub = 'https://api.github.com'
+
+// Colocando informações de nome e foto do usuário
+
+async function mostrarInformacoes(usuario) {
+
+    try {
+
+    const resposta = await fetch(`https://api.github.com/users/${usuario}`, {
+        method: 'GET',
+        headers: {
+            'X-GitHub-Api-Version': '2022-11-28'
+        }
+    })
+
+    const respostaEstrelas = await fetch(`https://api.github.com/users/${usuario}/starred`)
+
+    if (!resposta.ok || !respostaEstrelas.ok) {
+            throw new Error('Usuário não encontrado ou erro na API');
+        }
+
+    const dados = await resposta.json()
+    const dadosEstrelas = await respostaEstrelas.json()
+
+    // preenchendo informações
+
+    const avatarUsuario = document.querySelector('#avatar-usuario')
+    const nomeUsuario = document.querySelector('#nome')
+    const usuarioID = document.querySelector('#usuarioID')
+    const estrelasRepositorios = document.querySelector('#estrelas-repositorios')
+    
+        avatarUsuario.src = dados.avatar_url
+        nomeUsuario.textContent = dados.name
+        usuarioID.textContent = dados.login
+        estrelasRepositorios.textContent = dadosEstrelas.length
+
+    } catch(err) {
+        
+        console.log('Erro ao buscar usuário:', err)
+        
+    }
+}
+
+mostrarInformacoes('viniciussantos03')
