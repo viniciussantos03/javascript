@@ -301,9 +301,111 @@ main {
 }
 
 .introducao h1 {
-    margin-top: 1.5em;
+    margin: 1.5em 12px;
     font-size: 1.1em;
-    margin-left: 12px;
+}
+
+/* noticias container */
+
+.noticias-github {
+    margin: 0px 12px;
+    border: 1px solid var(--text-secondary);
+    border-radius: 5px;
+}
+
+.video iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: none;
+}
+
+.noticias {
+    margin: 1.2em 20px;
+}
+
+.noticias h2 {
+    font-size: 1.1em;
+    color: #2f81f7;
+    margin-bottom: 10px;
+}
+
+.noticias p {
+    font-size: 0.9em;
+}
+
+/* container dos repositórios */
+
+.container-repositorio {
+    border: 1px solid var(--text-secondary);
+    margin: 1.5em 12px;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.header-repositorio {
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--border);
+    margin: -15px;
+    padding: 15px;
+}
+
+.nomes {
+    display: flex;
+    gap: 10px;
+}
+
+.links-repositorio {
+    background-color: var(--border);
+    margin: 0px -15px;
+    padding: 15px;
+}
+
+#nome-proprietario,
+#nome-repositorio {
+    color: #2f81f7;
+}
+
+.header-repositorio span {
+    font-size: 1.1em;
+}
+
+#estrelas {
+    background-color: var(--bg-secondary);
+    padding: 5px 15px;
+    border: 1px solid var(--text-secondary);
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.links-repositorio {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    font-size: 0.9em;
+    color: var(--text-secondary);
+}
+
+#descricao-repositorio {
+    margin: 10px 0px 3px;
+}
+
+#repo-topics {
+    margin-bottom: 15px;
+}
+
+.footer-repositorio {
+    border-top: 1px solid var(--text-secondary);
+    padding: 15px;
+    margin: 0px -15px;
+    margin-bottom: -10px;
+}
+
+#repositorio-updated, 
+#repositorio-language {
+    font-size: 0.8em;
+    padding: 10px;
 }
 
 /* Seção Topicos */

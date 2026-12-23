@@ -133,6 +133,7 @@ async function mostrarInformacoes(usuario) {
         headers: {
             'X-GitHub-Api-Version': '2022-11-28'
         }
+
     })
 
     const respostaEstrelas = await fetch(`https://api.github.com/users/${usuario}/starred`)
@@ -154,7 +155,7 @@ async function mostrarInformacoes(usuario) {
         avatarUsuario.src = dados.avatar_url
         nomeUsuario.textContent = dados.name
         usuarioID.textContent = dados.login
-        estrelasRepositorios.textContent = dadosEstrelas.length
+        estrelasRepositorios.textContent = dadosEstrelas.length + ' starred repositories'
 
     } catch(err) {
         
@@ -164,3 +165,57 @@ async function mostrarInformacoes(usuario) {
 }
 
 mostrarInformacoes('viniciussantos03')
+
+// preenchendo repositorios 
+
+async function mostrarRepositorios() {
+    try {
+
+        const resposta = await fetch('https://api.github.com/search/repositories?q=stars:%3E0&sort=stars&order=desc&per_page=10', {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/vnd.github+json',
+            },
+        })
+
+        if(!resposta.ok) {
+            throw new Error('Repositório não encontrado ou erro na API');
+        }
+
+        const dados = await resposta.json()
+
+        // colocando dados 
+
+        const nomeProprietario = document.querySelector('#nome-proprietario')
+        const nomeRepositorio = document.querySelector('#nome-repositorio')
+        const estrelas = document.querySelector('#estrelas')
+        const linksRepositorio = document.querySelectorAll('.links-repositorio')
+        const descricaoRepositorio = document.querySelector('#descricao-repositorio')
+        const repoTopics = document.querySelector('#repo-topics')
+        const repositorioUpdated = document.querySelector('#repositorio-updated')
+        const repositorioLanguage = document.querySelector('#repositorio-language')
+
+        const containerRepositorios = document.querySelector('.container-repositorio')
+
+        containerRepositorios.remove()
+
+        dados.items.forEach((repositorio) => {
+
+            const repositorioGithub = document.querySelector('.respositorios-github')
+
+            const novoRepositorio = containerRepositorios.cloneNode(true)
+
+            novoRepositorio.querySelector('#nome-proprietario').textContent = repositorio.owner.login
+            nomeRepositorio.querySelector('#nome-proprietario').textContent = repositorio.name
+
+            repositorioGithub.appendChild(novoRepositorio)
+
+        })
+        
+
+    } catch {
+
+    }
+}
+
+mostrarRepositorios()
