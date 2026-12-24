@@ -70,11 +70,15 @@ const trending = document.querySelector('#trending')
 const secaoTrending = document.querySelector('.secao-trending')
 const collections = document.querySelector('#collections')
 const secaoCollections = document.querySelector('.secao-collections')
+const noticias = document.querySelector('.noticias-github')
+const repositoriosGithub = document.querySelector('.respositorios-github')
 
 // Alterando as páginas
         
 function mudarPagina(index) {
 
+    repositoriosGithub.classList.add('hide')
+    noticias.classList.add('hide')
     mainExplore.classList.add('hide')
     topicos.classList.add('hide')
     trending.classList.add('hide')
@@ -86,6 +90,8 @@ function mudarPagina(index) {
 
         case 0:
             mainExplore.classList.remove('hide')
+            noticias.classList.remove('hide')
+            repositoriosGithub.classList.remove('hide')
         break;
         case 1:
             topicos.classList.remove('hide')
@@ -100,6 +106,7 @@ function mudarPagina(index) {
         break;
 
     }
+    
 }
 
 
