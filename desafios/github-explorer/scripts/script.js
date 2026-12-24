@@ -186,15 +186,6 @@ async function mostrarRepositorios() {
 
         // colocando dados 
 
-        const nomeProprietario = document.querySelector('#nome-proprietario')
-        const nomeRepositorio = document.querySelector('#nome-repositorio')
-        const estrelas = document.querySelector('#estrelas')
-        const linksRepositorio = document.querySelectorAll('.links-repositorio')
-        const descricaoRepositorio = document.querySelector('#descricao-repositorio')
-        const repoTopics = document.querySelector('#repo-topics')
-        const repositorioUpdated = document.querySelector('#repositorio-updated')
-        const repositorioLanguage = document.querySelector('#repositorio-language')
-
         const containerRepositorios = document.querySelector('.container-repositorio')
 
         containerRepositorios.remove()
@@ -206,7 +197,17 @@ async function mostrarRepositorios() {
             const novoRepositorio = containerRepositorios.cloneNode(true)
 
             novoRepositorio.querySelector('#nome-proprietario').textContent = repositorio.owner.login
-            nomeRepositorio.querySelector('#nome-proprietario').textContent = repositorio.name
+            novoRepositorio.querySelector('#nome-repositorio').textContent = repositorio.name
+            novoRepositorio.querySelector('#estrelas').innerHTML = `<i class="fa-regular fa-star"></i> ` + repositorio.stargazers_count
+            novoRepositorio.querySelector('.repo-code').href = repositorio.html_url
+            novoRepositorio.querySelector('.repo-issues').href = repositorio.html_url + '/issues'
+            novoRepositorio.querySelector('.repo-pulls').href = repositorio.html_url + '/pulls'
+            novoRepositorio.querySelector('.repo-discussions').href = repositorio.html_url + '/discussions'
+            novoRepositorio.querySelector('#descricao-repositorio').textContent = repositorio.description
+            novoRepositorio.querySelector('#repo-topics').textContent = repositorio.topics
+            novoRepositorio.querySelector('#repositorio-updated').textContent = repositorio.updated_at
+            novoRepositorio.querySelector('#repositorio-language').textContent = repositorio.language
+
 
             repositorioGithub.appendChild(novoRepositorio)
 
