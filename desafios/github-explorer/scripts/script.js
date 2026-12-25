@@ -221,7 +221,9 @@ async function mostrarRepositorios() {
         })
         
 
-    } catch {
+    } catch(err) {
+
+        console.log('Erro ao buscar dados do repositório:', err)
 
     }
 }

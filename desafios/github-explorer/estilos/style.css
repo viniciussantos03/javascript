@@ -336,7 +336,8 @@ main {
 
 /* container dos repositórios */
 
-.container-repositorio {
+.container-repositorio,
+.trending-repositories {
     border: 1px solid var(--text-secondary);
     margin: 1.5em 12px;
     padding: 15px;
@@ -363,11 +364,14 @@ main {
 }
 
 #nome-proprietario,
-#nome-repositorio {
+#nome-repositorio,
+#nome-proprietario-trending,
+#nome-repositorio-trending {
     color: #2f81f7;
 }
 
-.header-repositorio span {
+.header-repositorio span,
+.corpo-repositorio span {
     font-size: 1.1em;
 }
 
@@ -416,6 +420,46 @@ main {
 #repositorio-language {
     font-size: 0.8em;
     padding: 10px;
+}
+
+/* fim resultados */
+
+.fim-resultados {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center;
+    margin: 1.5em 12px;
+}
+
+.fim-resultados span img {
+    max-width: 100px;
+}
+
+.fim-resultados p {
+    color: var(--text-primary);
+    font-weight: bold;
+    font-size: 1.3em;
+    margin-top: 10px;
+}
+
+#div-comentario {
+    font-size: 0.8em;
+}
+
+/* cabecalho trending */
+
+.cabecalho-trending {
+    color: var(--text-primary);
+    background-color: var(--border);
+    margin: -15px -15px 0px -15px;
+    padding: 15px;
+}
+
+.corpo-repositorio {
+    justify-content: space-between;
+    display: flex;
+    margin: 10px 5px;
 }
 
 /* Seção Topicos */
